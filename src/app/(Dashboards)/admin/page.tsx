@@ -18,7 +18,7 @@ export default function AdminPage() {
         <CountChart/>
       </div>
       <div>
-        <
+        
       </div>
     </div>
     </div>
