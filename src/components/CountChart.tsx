@@ -1,17 +1,21 @@
 "use client"
 
-import { RadialBarChart, RadialBar, Tooltip } from 'recharts';
+import { RadialBarChart, RadialBar, PolarAngleAxis, Tooltip } from 'recharts';
 import Image from 'next/image';
+
+const boys = 74;
+const girls = 53;
+const total = boys + girls; // 106
 
 const data = [
   {
     name: "Girls",
-    count: 53,
+    count: girls,
     fill: "#FAE27C",
   },
   {
     name: "Boys",
-    count: 53,
+    count: boys,
     fill: "#C3EBFA",
   },
 ];
@@ -32,11 +36,19 @@ export default function CountChart() {
           responsive
           cx="50%"
           cy="50%"
-          innerRadius="40%"
+          innerRadius="50%"
           outerRadius="100%"
           barSize={32}
           data={data}
         >
+          {/* هذا هو المسؤول عن نسبة التعبئة */}
+          <PolarAngleAxis
+            type="number"
+            domain={[0, total]}
+            angleAxisId={0}
+            tick={false}
+          />
+
           <RadialBar background dataKey="count" />
           <Tooltip />
         </RadialBarChart>
@@ -54,15 +66,15 @@ export default function CountChart() {
       <div className='flex justify-center gap-16'>
         <div className='flex flex-col gap-1 items-center'>
           <div className='w-5 h-5 bg-[#C3EBFA] rounded-full' />
-          <h1 className='font-bold'>{data[1].count}</h1>
+          <h1 className='font-bold'>{boys}</h1>
           <h2 className='text-xs text-gray-300'>Boys</h2>
         </div>
         <div className='flex flex-col gap-1 items-center'>
           <div className='w-5 h-5 bg-[#FAE27C] rounded-full' />
-          <h1 className='font-bold'>{data[0].count}</h1>
+          <h1 className='font-bold'>{girls}</h1>
           <h2 className='text-xs text-gray-300'>Girls</h2>
         </div>
       </div>
     </div>
   )
-} 
+}
