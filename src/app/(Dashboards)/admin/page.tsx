@@ -1,7 +1,9 @@
 
-
+import Announcements from '@/components/Announcements'
 import AttendanceChart from '@/components/AttendanceChart'
 import CountChart from '@/components/CountChart'
+import EventCalendar from '@/components/EventCalender'
+import FinanceChart from '@/components/FinanceChart'
 import UserCard from '@/components/UserCard'
 import React from 'react'
 
@@ -27,7 +29,22 @@ export default function AdminPage() {
         <AttendanceChart/>
       </div>
     </div>
+    <div className='w-full h-[500px]'>
+      <FinanceChart/>
     </div>
+    </div>
+
+    {/* right */}
+    <div className='flex flex-col w-full lg:w-1/3 gap-4'>
+      <div>
+        <EventCalendar/>
+      </div>
+      <div>
+        <Announcements/>
+      </div>
+    </div>
+
+
     </div>
   )
 }
