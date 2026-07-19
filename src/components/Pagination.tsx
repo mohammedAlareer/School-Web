@@ -1,18 +1,20 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { ITEM_PER_PAGE } from "@/lib/data";
 
 const Pagination = ({ page, count }: { page: number; count: number }) => {
   const router = useRouter();
-  const ITEM_PER_PAGE = 10;
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   const hasPrev = ITEM_PER_PAGE * (page - 1) > 0;
   const hasNext = ITEM_PER_PAGE * page < count;
 
   const changePage = (newPage: number) => {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(searchParams.toString());
     params.set("page", newPage.toString());
-    router.push(`${window.location.pathname}?${params}`);
+    router.push(`${pathname}?${params}`);
   };
 
   return (

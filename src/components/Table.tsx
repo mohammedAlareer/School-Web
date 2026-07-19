@@ -18,7 +18,7 @@ const Table = <T,>({ columns, renderRow, data }: TableProps<T>) => {
           ))}
         </tr>
       </thead>
-      <tbody>{data.map((item: any) => renderRow(item))}</tbody>
+      <tbody>{data.map((item) => renderRow(item))}</tbody>
     </table>
   );
 };

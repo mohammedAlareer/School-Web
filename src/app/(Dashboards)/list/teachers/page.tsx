@@ -3,7 +3,8 @@ import Link from "next/link";
 import Table from "@/components/Table";
 import TableSearch from "@/components/TableSearch";
 import Pagination from "@/components/Pagination";
-import { teachersData } from "@/lib/data"; // عدّل المسار حسب مكان ملفك
+import { teachersData } from "@/lib/data";
+import { ITEM_PER_PAGE } from "@/lib/data";
 
 type Teacher = {
   id: number;
@@ -27,7 +28,28 @@ const columns = [
   { header: "Actions", accessor: "action" },
 ];
 
-export default function TeacherListPage() {
+export default async function TeacherListPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string; page?: string }>;
+}) {
+  const { search, page } = await searchParams;
+  const searchTerm = search?.toLowerCase().trim() ?? "";
+  const currentPage = Math.max(1, Number(page) || 1);
+
+  const filteredTeachers = searchTerm
+    ? teachersData.filter(
+        (teacher) =>
+          teacher.name.toLowerCase().includes(searchTerm) ||
+          teacher.email.toLowerCase().includes(searchTerm)
+      )
+    : teachersData;
+
+  const paginatedTeachers = filteredTeachers.slice(
+    (currentPage - 1) * ITEM_PER_PAGE,
+    currentPage * ITEM_PER_PAGE
+  );
+
   const renderRow = (item: Teacher) => (
     <tr
       key={item.id}
@@ -46,7 +68,6 @@ export default function TeacherListPage() {
           <p className="text-xs text-gray-500">{item.email}</p>
         </div>
       </td>
-      {/* هنا استخدمنا teacherId مش id */}
       <td className="hidden md:table-cell">{item.teacherId}</td>
       <td className="hidden md:table-cell">{item.subjects.join(", ")}</td>
       <td className="hidden md:table-cell">{item.classes.join(", ")}</td>
@@ -55,11 +76,11 @@ export default function TeacherListPage() {
       <td>
         <div className="flex items-center gap-2">
           <Link href={`/list/teachers/${item.id}`}>
-            <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaSky">
+            <button className="w-7 h-7 flex items-center justify-center rounded-full">
               <Image src="/view.png" alt="" width={16} height={16} />
             </button>
           </Link>
-          <button className="w-7 h-7 flex items-center justify-center rounded-full bg-lamaPurple">
+          <button className="w-7 h-7 flex items-center justify-center rounded-full">
             <Image src="/delete.png" alt="" width={16} height={16} />
           </button>
         </div>
@@ -90,11 +111,11 @@ export default function TeacherListPage() {
 
       {/* list */}
       <div className="overflow-x-auto">
-        <Table columns={columns} renderRow={renderRow} data={teachersData} />
+        <Table columns={columns} renderRow={renderRow} data={paginatedTeachers} />
       </div>
 
       {/* pagination */}
-      <Pagination page={1} count={teachersData.length} />
+      <Pagination page={currentPage} count={filteredTeachers.length} />
     </div>
   );
 }
